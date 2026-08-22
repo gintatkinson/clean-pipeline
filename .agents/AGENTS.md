@@ -59,3 +59,8 @@ You MUST execute the Subagent Dispatch Loop for these tasks:
 ## Mandatory Subagent Termination & Cleanup
 - The coordinator MUST immediately terminate any spawned subagents using the `manage_subagents` tool (action `kill` or `kill_all`) once the subagent's task has been completed and the work is integrated.
 - Subagents are strictly forbidden from being left in an idle or dormant state upon completion of their atomic work package to prevent resource consumption and potential conflicts.
+
+## Universal LaTeX & KaTeX Mathematical Rendering Rules
+- **Mandatory Alignment Environment for Multi-Line Math**: Multi-line aligned formulas inside `$$` MUST be enclosed in `\begin{aligned} ... \end{aligned}`. Bare alignment tabs `&` outside an alignment environment (`aligned`, `matrix`, `cases`, `array`) are strictly forbidden.
+- **No \begin{align*} in Markdown Math Mode**: Top-level `\begin{align}` or `\begin{align*}` environments are strictly forbidden within `$$ ... $$` blocks; use `\begin{aligned}`.
+- **Isolated Display Math Delimiters**: Display math delimiters `$$` MUST be placed on their own isolated lines with matching closing `$$`.
